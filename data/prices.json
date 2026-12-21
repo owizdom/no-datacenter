@@ -1,0 +1,83 @@
+{
+ "source": "https://api.darkbloom.dev/v1/pricing",
+ "read_on": "2026-12-21",
+ "unit": "USD per 1M tokens",
+ "models": {
+  "EigenLabs/Qwen3.8-27B-4bit-mtp": {
+   "input_usd_per_mtok": 0.035,
+   "output_usd_per_mtok": 1.5
+  },
+  "EigenLabs/Ternary-Bonsai-2-9B-MLX-2bit": {
+   "input_usd_per_mtok": 0.08,
+   "output_usd_per_mtok": 0.13
+  },
+  "gemma-4-26b": {
+   "input_usd_per_mtok": 0.032878,
+   "output_usd_per_mtok": 0.120553
+  },
+  "gemma-4-26b-8bit": {
+   "input_usd_per_mtok": 0.04455,
+   "output_usd_per_mtok": 0.16335
+  },
+  "gemma-4-26b-qat-4bit": {
+   "input_usd_per_mtok": 0.032878,
+   "output_usd_per_mtok": 0.120553
+  },
+  "glm-5.3-flash": {
+   "input_usd_per_mtok": 0.065,
+   "output_usd_per_mtok": 0.18
+  },
+  "gpt-oss-20b": {
+   "input_usd_per_mtok": 0.017,
+   "output_usd_per_mtok": 0.085
+  },
+  "mimo-v2.6-flash-mopd": {
+   "input_usd_per_mtok": 0.1,
+   "output_usd_per_mtok": 0.2772
+  },
+  "nvidia-nemotron-3.5-lightning": {
+   "input_usd_per_mtok": 0.02,
+   "output_usd_per_mtok": 0.096
+  },
+  "nvidia-nemotron-3.5-super": {
+   "input_usd_per_mtok": 0.06,
+   "output_usd_per_mtok": 0.35
+  },
+  "qwen3.5-35b-a3b": {
+   "input_usd_per_mtok": 0.065,
+   "output_usd_per_mtok": 0.75
+  },
+  "Qwen3.5-9B": {
+   "input_usd_per_mtok": 0.07644,
+   "output_usd_per_mtok": 0.11172
+  },
+  "qwen3.6-35b-a3b-vl-mtp-mxfp8": {
+   "input_usd_per_mtok": 0.05,
+   "output_usd_per_mtok": 0.7
+  },
+  "qwen3.8-flash-next": {
+   "input_usd_per_mtok": 0.13,
+   "output_usd_per_mtok": 0.4
+  },
+  "qwen3-vl-30b-a3b-instruct": {
+   "input_usd_per_mtok": 0.09,
+   "output_usd_per_mtok": 0.4
+  },
+  "qwen4-35b-a3b": {
+   "input_usd_per_mtok": 0.024,
+   "output_usd_per_mtok": 0.144
+  },
+  "RecursiveSI/flint-int4": {
+   "input_usd_per_mtok": 0.05,
+   "output_usd_per_mtok": 0.4
+  },
+  "ternary-bonsai-2-27b": {
+   "input_usd_per_mtok": 0.075,
+   "output_usd_per_mtok": 0.5
+  },
+  "thinkingmachines/Inkling-2-Mini": {
+   "input_usd_per_mtok": 0.02475,
+   "output_usd_per_mtok": 0.099
+  }
+ }
+}
