@@ -1,0 +1,21 @@
+# JOURNAL
+
+## Snapshot (rewrite each wave)
+
+- Purpose: prototype and future kit for the AMLD Africa 2027 workshop "No Datacenter Required" (Accra, 22 to 25 March 2027). Plan: /Users/macbook/.claude/plans/fecada4a-67ae-49c7-85e7-60eba27ec741-drafts/plan-for-review.md. Proposal draft: ~/Desktop/docs/amld-africa-2027/proposal.md.
+- Branch `owizdom/prototype`, committed and pushed to the private repo owizdom/no-datacenter on Wisdom's word (2026-12-21).
+- Spec 0001 drafted, not yet approved by Wisdom.
+- Suite: 16 tests, green 3 runs in a row on Python 3.9.6 and 3.11. Tripwire in scripts/test.sh.
+- Review round 1 ran on Opus 5.5 (Fable 5.2 hit its usage limit, resets Dec 23 16:00 Kigali time); reviewer and verifier models were therefore not different this round.
+- Review: round-2 re-review of the round-1 fixes was stopped on Wisdom's call (2026-12-21: skip review for now, focus on the PoC, tackle it later). OPEN: rerun a fresh review before the kit is used in a workshop.
+- Next: PoC demo with a better small model and real Twi/Ewe rows, then the demo video; Wisdom edits the proposal and submits by 4 Jan.
+
+## Evidence (append only)
+
+- 2026-12-21: AfriMMLU card (huggingface.co/datasets/masakhane/afrimmlu) lists licence apache-2.0, configs include twi and ewe, test split 500 rows each. The IrokoBench paper says CC BY-SA 4.0. Rows not committed.
+- 2026-12-21: data/prices.json read from https://api.darkbloom.dev/v1/pricing; gemma-4-26b $0.032878 in, $0.120553 out per 1M tokens.
+- 2026-12-21: mutation check: removing the lease test in `Relay.result`, or disabling `_requeue_expired`, fails A2 each time. Restored code is green.
+- 2026-12-21 A8 (manual): relay plus two nodes on one M1 Pro Mac against Ollama smollm2:135m. Bench 162.1 tok/s. Two 20-question batches split 20/20 between laptops; verify ACCEPTED (identical answers). Board screenshot docs/evidence/board-2026-12-21.jpg. smollm2:135m scored 0% on the English sample (it answers D or rambles), so the demo needs a better small model.
+- 2026-12-21: live run found reruns of the same question ids refused with 400. Regression test `test_same_ids_in_two_batches_both_finish` written first (failed), then fixed by keying jobs as batch:id.
+- 2026-12-21 review round 1 (Opus 5.5, model reported by the agent): 4 in-scope CONFIRMED. F1 parse rule differed from spec A6 and "answer is a bit" parsed as A; F2 ASCII-only boundaries misread Twi and Ewe text ("D\u025bn ... B" gave D); F3 `--bench` then serve showed one laptop as two nodes; F4 A3 did not check per-node tokens (mutation crediting all tokens to one node passed). Regression tests written first: three failed, the A3 assertion passed (the code was right, only the test was weak). Fixed: Unicode boundaries, lowercase "a" never a choice, serve benches first on its own node id. F5 (0-3 answers) and F6 (record keeping) resolved by spec wording, my call as architect. Out of scope, listed as follow-ups: malformed result numbers after state change, non-numeric wait, empty backend choices, backend timeout logged as relay error, duplicate ids in an entry, AfriMMLU choices field type unverified.
+- 2026-12-21: round-2 re-review (Opus 5.5) started on the fixes, then stopped before it reported, on Wisdom's instruction to focus on the PoC. No round-2 result exists.
