@@ -120,3 +120,23 @@ class StdlibOnlyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowsEncodingTest(unittest.TestCase):
+    def test_text_files_opened_with_utf8(self):
+        # regression: Windows defaults to a legacy code page that cannot write Twi or Ewe letters
+        src = os.path.join(ROOT, "src")
+        bad = []
+        for dirpath, _, names in os.walk(src):
+            for n in names:
+                if not n.endswith(".py"):
+                    continue
+                tree = ast.parse(open(os.path.join(dirpath, n), encoding="utf-8").read())
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "open":
+                        mode = node.args[1].value if len(node.args) > 1 and isinstance(node.args[1], ast.Constant) else "r"
+                        if "b" in mode:
+                            continue
+                        if not any(k.arg == "encoding" for k in node.keywords):
+                            bad.append("%s:%d" % (n, node.lineno))
+        self.assertEqual(bad, [])

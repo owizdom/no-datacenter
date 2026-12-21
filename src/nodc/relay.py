@@ -228,7 +228,7 @@ def main():
     a = ap.parse_args()
     out, label = 0.0, ""
     if a.prices:
-        with open(a.prices) as f:
+        with open(a.prices, encoding="utf-8") as f:
             pr = json.load(f)
         m = pr["models"][a.price_model]
         out = m["output_usd_per_mtok"]

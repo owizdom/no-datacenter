@@ -19,7 +19,7 @@ def _answers(d):
 
 
 def _seconds(d):
-    with open(os.path.join(d, "run.json")) as f:
+    with open(os.path.join(d, "run.json"), encoding="utf-8") as f:
         return float(json.load(f)["seconds"])
 
 

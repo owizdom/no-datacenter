@@ -99,11 +99,11 @@ def main():
     texts, seconds = run(a.relay, rows, a.max_tokens)
     letters = {k: parse_letter(v) for k, v in texts.items()}
     os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "answers.jsonl"), "w") as f:
+    with open(os.path.join(a.out, "answers.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps({"id": r["id"], "letter": letters.get(r["id"]),
                                 "text": texts.get(r["id"])}, ensure_ascii=False) + "\n")
-    with open(os.path.join(a.out, "run.json"), "w") as f:
+    with open(os.path.join(a.out, "run.json"), "w", encoding="utf-8") as f:
         json.dump({"seconds": round(seconds, 3), "rows": len(rows),
                    "accuracy": accuracy(rows, letters)}, f)
     print("%d questions in %.1fs, accuracy %.1f%% (chance is 25%%)"
