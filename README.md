@@ -1,0 +1,41 @@
+# No Datacenter Required
+
+The laptops in a room serve an open model as one network. Each laptop dials out to a relay, answers questions with its own local model, and shows up on a shared board. A verifier scores a race to make the room faster without changing any answer.
+
+Built for a hands-on workshop proposed to AMLD Africa 2027 (Accra). Needs Python 3.9 or newer and a local model server, nothing else.
+
+## Run it
+
+On the organiser's machine:
+
+    cd src && python3 -m nodc.relay --port 8080 --prices ../data/prices.json
+
+Open `http://<organiser ip>:8080/` for the board.
+
+On each laptop, with Ollama running and a model pulled (for example `ollama pull smollm2:135m`):
+
+    cd src && python3 -m nodc.node --relay http://<organiser ip>:8080
+
+The node measures its speed once, posts it to the board, then serves. `--bench` alone measures and exits; `--no-bench` serves without measuring.
+
+llama.cpp works too: start `llama-server -m model.gguf --port 8081` and pass `--backend http://127.0.0.1:8081`.
+
+Send questions through the room, then score a race entry:
+
+    python3 src/nodc/batch.py --relay http://<organiser ip>:8080 --rows data/sample-en.jsonl --out runs/baseline
+    python3 src/nodc/batch.py --relay http://<organiser ip>:8080 --rows data/sample-en.jsonl --out runs/team-a
+    python3 src/nodc/verify.py runs/baseline runs/team-a
+
+## What it refuses
+
+- A result for an expired lease. The job has gone back to the queue, so each question ends with exactly one answer.
+- A race entry with any missing, extra or changed answer.
+- Question rows whose answer is not A to D or 0 to 3.
+
+## Tests
+
+    ./scripts/test.sh
+
+The script fails if no tests ran or any test was skipped.
+
+Prices in `data/prices.json` come from Darkbloom's public pricing endpoint, read on 2026-12-21.
