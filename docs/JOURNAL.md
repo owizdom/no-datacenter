@@ -3,7 +3,7 @@
 ## Snapshot (rewrite each wave)
 
 - Purpose: prototype and future kit for the AMLD Africa 2027 workshop "No Datacenter Required" (Accra, 22 to 25 March 2027). Plan: /Users/macbook/.claude/plans/fecada4a-67ae-49c7-85e7-60eba27ec741-drafts/plan-for-review.md. Proposal draft: ~/Desktop/docs/amld-africa-2027/proposal.md.
-- Branch `owizdom/prototype`, committed and pushed to the private repo owizdom/no-datacenter on Wisdom's word (2026-12-21).
+- Branch `owizdom/prototype`, committed and pushed to owizdom/no-datacenter, made PUBLIC by Wisdom on 2026-12-21.
 - Spec 0001 drafted, not yet approved by Wisdom.
 - Suite: 17 tests, green 3 runs in a row on Python 3.9.6 and 3.11. Tripwire in scripts/test.sh.
 - Review round 1 ran on Opus 5.5 (Fable 5.2 hit its usage limit, resets Dec 23 16:00 Kigali time); reviewer and verifier models were therefore not different this round.
