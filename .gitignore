@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 runs/
 .DS_Store
+data/afrimmlu/
+data/twi.jsonl
+data/ewe.jsonl
+data/twi-100.jsonl
