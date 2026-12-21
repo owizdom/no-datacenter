@@ -1,0 +1,20 @@
+{"id": "s00", "question": "Which is the capital of Ghana?", "choices": ["Kumasi", "Accra", "Tamale", "Cape Coast"], "answer": "B"}
+{"id": "s01", "question": "How many days are in a week?", "choices": ["Five", "Six", "Seven", "Eight"], "answer": "C"}
+{"id": "s02", "question": "Which of these is a planet?", "choices": ["Mars", "Moon", "Sun", "Comet"], "answer": "A"}
+{"id": "s03", "question": "What is 2 + 2?", "choices": ["3", "5", "6", "4"], "answer": "D"}
+{"id": "s04", "question": "Which animal can fly?", "choices": ["Goat", "Eagle", "Fish", "Cow"], "answer": "B"}
+{"id": "s05", "question": "Water freezes at what temperature in Celsius?", "choices": ["0", "10", "50", "100"], "answer": "A"}
+{"id": "s06", "question": "Which continent is Ghana in?", "choices": ["Asia", "Europe", "Africa", "South America"], "answer": "C"}
+{"id": "s07", "question": "Which of these is a colour?", "choices": ["Table", "Blue", "Run", "Seven"], "answer": "B"}
+{"id": "s08", "question": "How many legs does a spider have?", "choices": ["Four", "Six", "Ten", "Eight"], "answer": "D"}
+{"id": "s09", "question": "Which language is widely spoken in Ghana?", "choices": ["Twi", "Japanese", "Finnish", "Korean"], "answer": "A"}
+{"id": "s10", "question": "What is 10 minus 3?", "choices": ["6", "7", "8", "9"], "answer": "B"}
+{"id": "s11", "question": "Which is the largest ocean?", "choices": ["Atlantic", "Indian", "Pacific", "Arctic"], "answer": "C"}
+{"id": "s12", "question": "Which of these is a fruit?", "choices": ["Mango", "Stone", "Chair", "Road"], "answer": "A"}
+{"id": "s13", "question": "The sun rises in the?", "choices": ["West", "North", "South", "East"], "answer": "D"}
+{"id": "s14", "question": "Which is used to write?", "choices": ["Spoon", "Pen", "Cup", "Shoe"], "answer": "B"}
+{"id": "s15", "question": "What is 3 times 3?", "choices": ["6", "8", "9", "12"], "answer": "C"}
+{"id": "s16", "question": "Which month comes after March?", "choices": ["April", "May", "February", "June"], "answer": "A"}
+{"id": "s17", "question": "Which is a source of light?", "choices": ["Rock", "Sand", "Lamp", "Water"], "answer": "C"}
+{"id": "s18", "question": "How many hours are in a day?", "choices": ["12", "20", "30", "24"], "answer": "D"}
+{"id": "s19", "question": "Which do fish live in?", "choices": ["Water", "Trees", "Sand", "Air"], "answer": "A"}
