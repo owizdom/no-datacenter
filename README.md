@@ -2,7 +2,16 @@
 
 The laptops in a room serve an open model as one network. Each laptop dials out to a relay, answers questions with its own local model, and shows up on a shared board. A verifier scores a race to make the room faster without changing any answer.
 
-Built for a hands-on workshop proposed to AMLD Africa 2027 (Accra). Needs Python 3.9 or newer and a local model server, nothing else.
+![The board during a run](docs/media/board.gif)
+
+One-minute video: [docs/media/demo.mp4](docs/media/demo.mp4)
+
+## What a run shows (2026-12-21, one M1 Pro Mac, gemma3:1b in Ollama)
+
+- 100 Twi questions from AfriMMLU: 33.2 s with one node, 15.1 s with three nodes, every answer identical, verifier ACCEPTED (2.2x). The three nodes were three processes on one Mac.
+- All 500 Twi test questions: 27.6% correct, exactly what always answering C scores on this key. All 500 Ewe questions: 28.8%. Small open models still fail Ghanaian languages, and the room sees it live.
+
+Built for a hands-on workshop proposed to AMLD Africa 2027 (Accra, 22 to 25 March 2027). Needs Python 3.9 or newer and a local model server, nothing else: no GPU, no internet once the model is on the laptop.
 
 ## Run it
 
