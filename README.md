@@ -26,6 +26,14 @@ Send questions through the room, then score a race entry:
     python3 src/nodc/batch.py --relay http://<organiser ip>:8080 --rows data/sample-en.jsonl --out runs/team-a
     python3 src/nodc/verify.py runs/baseline runs/team-a
 
+## One-machine demo
+
+    scripts/demo.sh data/sample-en.jsonl smollm2:135m 1 3
+
+Starts a relay and simulated laptops on this machine, runs a baseline with one laptop, then a race entry with three, and checks the entry with the verifier. The board is at http://127.0.0.1:8765/.
+
+AfriMMLU rows convert with `python3 src/nodc/afrimmlu.py test.tsv --lang twi --out data/twi.jsonl`.
+
 ## What it refuses
 
 - A result for an expired lease. The job has gone back to the queue, so each question ends with exactly one answer.
