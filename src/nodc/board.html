@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The room is the datacenter</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Inter, sans-serif; background: #fff; color: #111; margin: 40px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: #666; margin-bottom: 28px; }
+  .big { display: flex; gap: 48px; margin-bottom: 32px; }
+  .big div b { display: block; font-size: 44px; font-variant-numeric: tabular-nums; }
+  .big div span { color: #666; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+  th { color: #666; font-weight: 500; font-size: 13px; }
+  .bar { height: 10px; background: #c0392b; border-radius: 2px; }
+  .off { color: #bbb; }
+  .foot { color: #888; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>The room is the datacenter</h1>
+<div class="sub" id="sub">waiting for laptops to join</div>
+<div class="big">
+  <div><b id="laptops">0</b><span>laptops serving</span></div>
+  <div><b id="tokens">0</b><span>tokens served</span></div>
+  <div><b id="rate">0</b><span>room tokens per second (measured)</span></div>
+  <div><b id="perday">0</b><span>tokens per day at that rate</span></div>
+</div>
+<table>
+  <thead><tr><th>Laptop</th><th>Machine</th><th>Tokens/s</th><th>Jobs</th><th>Tokens</th><th>Share</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="foot" id="foot"></div>
+<script>
+const fmt = n => n >= 1e9 ? (n/1e9).toFixed(1)+"B" : n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"k" : Math.round(n).toString();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function tick() {
+  try {
+    const s = await (await fetch("/stats")).json();
+    const live = s.nodes.filter(n => n.live);
+    const rate = live.reduce((a, n) => a + (n.tok_s_bench || n.tok_s_served || 0), 0);
+    document.getElementById("laptops").textContent = live.length;
+    document.getElementById("tokens").textContent = fmt(s.total_tokens);
+    document.getElementById("rate").textContent = rate.toFixed(0);
+    document.getElementById("perday").textContent = fmt(rate * 86400);
+    document.getElementById("sub").textContent = s.jobs_waiting ? s.jobs_done + " questions answered, " + s.jobs_waiting + " to go" : s.jobs_done + " questions answered";
+    const max = Math.max(1, ...s.nodes.map(n => n.tokens));
+    document.getElementById("rows").innerHTML = s.nodes.sort((a, b) => b.tokens - a.tokens).map(n =>
+      `<tr class="${n.live ? "" : "off"}"><td>${esc(n.name)}</td><td>${esc(n.hw)}</td>` +
+      `<td>${(n.tok_s_bench || n.tok_s_served || 0).toFixed(1)}</td><td>${n.jobs}</td><td>${fmt(n.tokens)}</td>` +
+      `<td><div class="bar" style="width:${(100 * n.tokens / max).toFixed(0)}%"></div></td></tr>`).join("");
+    document.getElementById("foot").textContent = s.price.label
+      ? `The same ${fmt(s.total_tokens)} output tokens cost $${s.cost_usd.toFixed(6)} at ${s.price.label}. Per day at the room's rate: $${(rate * 86400 * s.price.out_per_mtok / 1e6).toFixed(2)}.`
+      : "";
+  } catch (e) { document.getElementById("sub").textContent = "relay unreachable"; }
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>
